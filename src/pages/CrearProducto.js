@@ -218,7 +218,7 @@ function CrearProducto() {
               value={producto.precio}
               onChange={handleChange}
               required
-              min="0"
+              min="1"
             />
           </div>
 
@@ -243,6 +243,8 @@ function CrearProducto() {
               placeholder="Ej: 38, 39, 40, 41, 42"
               value={producto.tallas}
               onChange={handleChange}
+              maxLength={255}
+              required
             />
           </div>
 

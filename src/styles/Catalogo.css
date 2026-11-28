@@ -1,9 +1,19 @@
+/* ==============================
+   CATÁLOGO
+============================== */
+
 .catalogo-page {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
 }
 
 .catalogo-header {
-  background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+  background: linear-gradient(
+    135deg,
+    #1E3A8A 0%,
+    #3B82F6 100%
+  );
   color: white;
   padding: 3rem 2rem;
   text-align: center;
@@ -11,12 +21,13 @@
 
 .catalogo-header h1 {
   font-size: 3rem;
-  margin: 0 0 0.5rem 0;
+  margin-bottom: 0.5rem;
 }
 
 .catalogo-header p {
   margin: 0;
   opacity: 0.9;
+  line-height: 1.5;
 }
 
 .catalogo-contenido {
@@ -25,10 +36,16 @@
 }
 
 .catalogo-container {
+  width: 100%;
+  min-width: 0;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
 }
+
+/* ==============================
+   FILTROS
+============================== */
 
 .catalogo-filtros {
   display: flex;
@@ -38,7 +55,7 @@
   margin-bottom: 2rem;
 }
 
-.filtro-btn {
+.catalogo-page .filtro-btn {
   padding: 0.6rem 1.4rem;
   border: 1.5px solid #1E3A8A;
   background: white;
@@ -50,12 +67,12 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
-.filtro-btn:hover {
+.catalogo-page .filtro-btn:hover {
   background-color: #e8eefc;
 }
 
-.filtro-btn-activo,
-.filtro-btn-activo:hover {
+.catalogo-page .filtro-btn-activo,
+.catalogo-page .filtro-btn-activo:hover {
   background-color: #1E3A8A;
   color: white;
 }
@@ -63,13 +80,22 @@
 .catalogo-conteo {
   text-align: center;
   color: #666;
-  margin: 0 0 1.5rem 0;
+  margin-bottom: 1.5rem;
 }
+
+/* ==============================
+   PRODUCTOS
+============================== */
 
 .catalogo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
+  width: 100%;
+}
+
+.catalogo-grid > * {
+  min-width: 0;
 }
 
 .catalogo-mensaje {
@@ -77,14 +103,119 @@
   color: #666;
   font-size: 1.1rem;
   padding: 3rem 1rem;
+  line-height: 1.5;
 }
 
-@media (max-width: 600px) {
+.catalogo-reintentar {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background-color: #1E3A8A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ==============================
+   TABLETS
+============================== */
+
+@media (max-width: 1024px) {
+
+  .catalogo-container {
+    padding: 0 1.5rem;
+  }
+
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+}
+
+/* ==============================
+   CELULARES
+============================== */
+
+@media (max-width: 768px) {
+
+  .catalogo-header {
+    padding: 2rem 1rem;
+  }
+
   .catalogo-header h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
+  }
+
+  .catalogo-header p {
+    font-size: 0.95rem;
+  }
+
+  .catalogo-contenido {
+    padding: 1.5rem 0 2rem;
   }
 
   .catalogo-container {
     padding: 0 1rem;
   }
+
+  .catalogo-filtros {
+    gap: 8px;
+    margin-bottom: 1.3rem;
+  }
+
+  .catalogo-page .filtro-btn {
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+
+  .catalogo-conteo {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .catalogo-mensaje {
+    font-size: 0.95rem;
+  }
+
+}
+
+/* ==============================
+   CELULARES PEQUEÑOS
+============================== */
+
+@media (max-width: 480px) {
+
+  .catalogo-container {
+    padding: 0 12px;
+  }
+
+  .catalogo-grid {
+    gap: 10px;
+  }
+
+  .catalogo-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogo-page .filtro-btn {
+    width: 100%;
+    padding: 0.65rem 0.5rem;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+
 }

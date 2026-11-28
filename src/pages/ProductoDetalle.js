@@ -5,21 +5,41 @@ import { agregarAlCarrito } from '../services/carritoService';
 import { useToast } from '../context/ToastContext';
 import '../styles/ProductoDetalle.css';
 
-// 1. Obtener la URL base del backend dinámicamente
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
-const BACKEND_URL = API_URL.replace('/api', '');
+const API_URL =
+  process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
 
-// Misma función de imagen que usa ProductoCard, para mantener consistencia
+const BACKEND_URL = API_URL.replace(/\/api\/?$/, '');
+
+const IMAGEN_DEFAULT =
+  'data:image/svg+xml;charset=UTF-8,' +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
+      <rect width="100%" height="100%" fill="#f1f3f5"/>
+      <text x="50%" y="50%" text-anchor="middle"
+        dominant-baseline="middle" fill="#777" font-size="22">
+        Imagen no disponible
+      </text>
+    </svg>
+  `);
+
 const obtenerUrlImagen = (producto) => {
-  if (producto?.imagen) {
-    return producto.imagen.startsWith('http')
-      ? producto.imagen
-      : `${BACKEND_URL}${producto.imagen}`; // <-- AQUÍ ESTABA EL CAMBIO
+  if (!producto?.imagen) {
+    return IMAGEN_DEFAULT;
   }
-  return 'https://via.placeholder.com/500x400?text=Producto';
+
+  if (/^https?:\/\//i.test(producto.imagen)) {
+    return producto.imagen;
+  }
+
+  const ruta = producto.imagen.startsWith('/')
+    ? producto.imagen
+    : `/${producto.imagen}`;
+
+  return `${BACKEND_URL}${ruta}`;
 };
 
 function ProductoDetalle() {
+
   const { id } = useParams();
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -29,34 +49,80 @@ function ProductoDetalle() {
   const [tallaSeleccionada, setTallaSeleccionada] = useState(null);
 
   useEffect(() => {
+
+    let activo = true;
+
     const cargarProducto = async () => {
+      setCargando(true);
+      setTallaSeleccionada(null);
+      setProducto(null);
+
       try {
         const response = await productoService.obtenerPorId(id);
-        setProducto(response.data);
+
+        if (activo) {
+          setProducto(response.data);
+        }
+
       } catch (error) {
         console.error('Error al cargar el producto:', error);
-        setProducto(null);
+
+        if (activo) {
+          setProducto(null);
+        }
+
       } finally {
-        setCargando(false);
+        if (activo) {
+          setCargando(false);
+        }
       }
     };
+
     cargarProducto();
+
+    return () => {
+      activo = false;
+    };
+
   }, [id]);
 
-  // Convierte el texto "38, 39, 40" en una lista: ["38", "39", "40"]
-  const tallasDisponibles = (producto?.tallas || '')
-    .split(',')
-    .map((t) => t.trim())
-    .filter((t) => t.length > 0);
+  const tallasDisponibles = [
+    ...new Set(
+      (producto?.tallas || '')
+        .split(',')
+        .map((talla) => talla.trim())
+        .filter(Boolean)
+    )
+  ];
+
+  const disponible = Number(producto?.stock) > 0;
 
   const handleAgregarCarrito = () => {
-    // Si el producto tiene tallas y no ha elegido ninguna, se le pide que elija
-    if (tallasDisponibles.length > 0 && !tallaSeleccionada) {
+
+    if (!disponible) {
+      showToast('Este producto está agotado', 'error');
+      return;
+    }
+
+    if (tallasDisponibles.length === 0) {
+      showToast('Este producto no tiene tallas disponibles', 'error');
+      return;
+    }
+
+    if (!tallaSeleccionada) {
       showToast('Selecciona una talla antes de agregar', 'error');
       return;
     }
-    agregarAlCarrito({ ...producto, talla: tallaSeleccionada });
-    showToast(`${producto.nombre} agregado al carrito`, 'success');
+
+    agregarAlCarrito({
+      ...producto,
+      talla: tallaSeleccionada
+    });
+
+    showToast(
+      `${producto.nombre} agregado al carrito`,
+      'success'
+    );
   };
 
   if (cargando) {
@@ -70,74 +136,134 @@ function ProductoDetalle() {
   if (!producto) {
     return (
       <div className="detalle-container detalle-vacio">
+
         <h2>No encontramos este producto</h2>
+
         <p>Puede que ya no esté disponible.</p>
-        <Link to="/" className="btn-volver">Volver al inicio</Link>
+
+        <Link to="/catalogo" className="btn-volver">
+          Volver al catálogo
+        </Link>
+
       </div>
     );
   }
 
   return (
     <div className="detalle-container">
-      <button className="btn-volver-link" onClick={() => navigate(-1)}>
+
+      <button
+        type="button"
+        className="btn-volver-link"
+        onClick={() => navigate(-1)}
+      >
         ← Volver
       </button>
 
       <div className="detalle-card">
+
+        {/* Imagen del producto */}
+
         <div className="detalle-imagen-wrap">
+
           <img
             src={obtenerUrlImagen(producto)}
             alt={producto.nombre}
             className="detalle-imagen"
             onError={(e) => {
-              e.target.src = 'https://via.placeholder.com/500x400?text=Producto';
+              if (e.currentTarget.src !== IMAGEN_DEFAULT) {
+                e.currentTarget.src = IMAGEN_DEFAULT;
+              }
             }}
           />
+
         </div>
 
+        {/* Información del producto */}
+
         <div className="detalle-info">
-          <h1 className="detalle-nombre">{producto.nombre}</h1>
+
+          <h1 className="detalle-nombre">
+            {producto.nombre}
+          </h1>
+
           <p className="detalle-precio">
-            ${producto.precio ? producto.precio.toLocaleString() : '0'} COP
+            ${Number(producto.precio || 0).toLocaleString('es-CO')} COP
           </p>
 
           <p className="detalle-descripcion">
             {producto.descripcion || 'Sin descripción disponible.'}
           </p>
 
-          {tallasDisponibles.length > 0 && (
-            <div className="detalle-tallas">
-              <span className="detalle-tallas-label">Talla:</span>
+          {/* Selector de tallas */}
+
+          <div className="detalle-tallas">
+
+            <span className="detalle-tallas-label">
+              Talla:
+            </span>
+
+            {tallasDisponibles.length > 0 ? (
+
               <div className="detalle-tallas-lista">
+
                 {tallasDisponibles.map((talla) => (
+
                   <button
                     key={talla}
                     type="button"
-                    className={`talla-pill ${tallaSeleccionada === talla ? 'talla-pill-activa' : ''}`}
+                    className={`talla-pill ${
+                      tallaSeleccionada === talla
+                        ? 'talla-pill-activa'
+                        : ''
+                    }`}
+                    aria-pressed={tallaSeleccionada === talla}
                     onClick={() => setTallaSeleccionada(talla)}
                   >
                     {talla}
                   </button>
+
                 ))}
+
               </div>
-            </div>
-          )}
+
+            ) : (
+
+              <p>No hay tallas disponibles.</p>
+
+            )}
+
+          </div>
 
           <p className="detalle-stock">
-            {producto.stock > 0
+
+            {disponible
               ? `${producto.stock} disponibles`
               : 'Sin stock disponible'}
+
           </p>
 
           <button
+            type="button"
             className="btn-agregar-detalle"
             onClick={handleAgregarCarrito}
-            disabled={!producto.stock}
+            disabled={
+              !disponible || tallasDisponibles.length === 0
+            }
           >
-            Agregar al carrito
+
+            {!disponible
+              ? 'Producto agotado'
+              : tallasDisponibles.length === 0
+                ? 'Tallas no disponibles'
+                : 'Agregar al carrito'}
+
           </button>
+
         </div>
+
       </div>
+
     </div>
   );
 }

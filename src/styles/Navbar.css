@@ -1,18 +1,26 @@
+/* ========================================
+   BARRA DE NAVEGACIÓN
+======================================== */
+
 .navbar {
   background-color: #fff;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
 }
 
 .navbar-container {
-  max-width: 1200px;
+  max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  position: relative;
 }
 
 .navbar-logo {
@@ -20,12 +28,30 @@
   font-weight: bold;
   color: #1E3A8A;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+.navbar-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 1rem;
+}
+
+/* ========================================
+   ENLACES
+======================================== */
 
 .navbar-menu {
   display: flex;
   list-style: none;
-  gap: 2rem;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0;
+  margin: 0;
 }
 
 .navbar-link {
@@ -38,85 +64,317 @@
   color: #F97316;
 }
 
-.navbar-buttons {
+/* ========================================
+   FAVORITOS
+======================================== */
+
+.navbar .navbar-favoritos-link {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
-.btn-login, .btn-register {
-  padding: 0.5rem 1.5rem;
+.navbar .navbar-favoritos-link svg {
+  color: #dc2626;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+
+.navbar .favoritos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background-color: #dc2626;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* ========================================
+   BOTONES DE AUTENTICACIÓN
+======================================== */
+
+.navbar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.navbar .btn-login,
+.navbar .btn-register {
+  padding: 0.5rem 1.2rem;
   border-radius: 5px;
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
 }
 
-.btn-login {
+.navbar .btn-login {
   color: #1E3A8A;
   border: 2px solid #1E3A8A;
 }
 
-.btn-login:hover {
+.navbar .btn-login:hover {
   background-color: #1E3A8A;
   color: white;
 }
 
-.btn-register {
+.navbar .btn-register {
   background-color: #1E3A8A;
   color: white;
   border: 2px solid #1E3A8A;
 }
 
-.btn-register:hover {
+.navbar .btn-register:hover {
   background-color: #152a6b;
 }
+
+/* ========================================
+   SESIÓN DEL USUARIO
+======================================== */
 
 .navbar-sesion {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.7rem;
+  min-width: 0;
 }
 
 .navbar-saludo {
   color: #333;
   font-weight: 500;
   white-space: nowrap;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.btn-cerrar-sesion {
+.navbar .btn-cerrar-sesion {
   background: none;
   cursor: pointer;
   font-size: 1rem;
   font-family: inherit;
 }
 
-.btn-carrito-nav {
-  padding: 0.5rem 1.5rem;
+/* ========================================
+   CARRITO
+======================================== */
+
+.navbar .btn-carrito-nav {
+  padding: 0.5rem 1.2rem;
   border-radius: 5px;
   text-decoration: none;
   font-weight: 500;
   background-color: #28a745;
   color: white;
   border: 2px solid #28a745;
-  transition: all 0.3s;
+  transition: background-color 0.3s;
   position: relative;
+  white-space: nowrap;
 }
 
-.btn-carrito-nav:hover {
+.navbar .btn-carrito-nav:hover {
   background-color: #218838;
 }
 
-.carrito-badge {
+.navbar .carrito-badge {
   position: absolute;
   top: -8px;
   right: -8px;
   background-color: #dc3545;
   color: white;
-  border-radius: 50%;
-  width: 24px;
+  border-radius: 50px;
+  min-width: 24px;
   height: 24px;
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
   font-weight: bold;
+}
+
+/* ========================================
+   CONTROLES MÓVILES
+======================================== */
+
+.navbar-mobile-actions {
+  display: none;
+}
+
+.navbar-toggle {
+  display: none;
+}
+
+/* ========================================
+   TABLETS Y CELULARES
+======================================== */
+
+@media (max-width: 1300px) {
+
+  .navbar-container {
+    padding: 0.9rem 1.2rem;
+    gap: 1rem;
+  }
+
+  .navbar-logo {
+    font-size: 1.6rem;
+  }
+
+  .navbar-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .navbar .navbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #1E3A8A;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  .navbar-carrito-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    position: relative;
+    background-color: #28a745;
+    color: white;
+    border-radius: 7px;
+    font-size: 1.3rem;
+    text-decoration: none;
+  }
+
+  .navbar-contenido {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12);
+    border-top: 1px solid #eee;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .navbar-contenido.activo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
+  .navbar-menu li {
+    width: 100%;
+    border-bottom: 1px solid #eee;
+  }
+
+  .navbar-link {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1rem;
+  }
+
+  .navbar .navbar-favoritos-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.9rem 0;
+  }
+
+  .navbar .favoritos-badge {
+    margin-left: auto;
+  }
+
+  .navbar-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.8rem;
+  }
+
+  .navbar .navbar-buttons .btn-carrito-nav {
+    display: none;
+  }
+
+  .navbar-sesion {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.8rem;
+  }
+
+  .navbar-saludo {
+    text-align: center;
+    font-size: 0.9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: none;
+    padding: 0.5rem 0;
+  }
+
+  .navbar .btn-login,
+  .navbar .btn-register {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    text-align: center;
+  }
+
+}
+
+/* ========================================
+   CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .navbar-container {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar-logo {
+    font-size: 1.4rem;
+  }
+
+  .navbar-mobile-actions {
+    gap: 0.65rem;
+  }
+
+  .navbar .carrito-badge {
+    min-width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    top: -5px;
+    right: -5px;
+  }
+
 }

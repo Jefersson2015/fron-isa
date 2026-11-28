@@ -1,100 +1,187 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { agregarAlCarrito } from '../services/carritoService';
+import { useFavoritos } from '../context/FavoritosContext';
 import { useToast } from '../context/ToastContext';
 import '../styles/ProductoCard.css';
 
-// 1. Obtener la URL base del backend dinámicamente
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
-const BACKEND_URL = API_URL.replace('/api', '');
+const API_URL =
+  process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
 
-// Función para obtener la URL de la imagen
+const BACKEND_URL = API_URL.replace(/\/api\/?$/, '');
+
+const IMAGEN_DEFAULT =
+  'data:image/svg+xml;charset=UTF-8,' +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+      <rect width="100%" height="100%" fill="#f1f3f5"/>
+      <text x="50%" y="50%" text-anchor="middle"
+        dominant-baseline="middle" fill="#777" font-size="20">
+        Imagen no disponible
+      </text>
+    </svg>
+  `);
+
 const obtenerUrlImagen = (producto) => {
-  // 1. Si el producto tiene imagen subida, usarla
-  if (producto.imagen) {
-    // Si ya es URL completa (http/https), dejarla. 
-    // Si es ruta relativa (/uploads/...), agregar el host del backend dinámico
-    return producto.imagen.startsWith('http')
-      ? producto.imagen
-      : `${BACKEND_URL}${producto.imagen}`; // <-- AQUÍ ESTABA EL CAMBIO
+  if (!producto.imagen) {
+    return IMAGEN_DEFAULT;
   }
 
-  // 2. Fallback: Generar imagen por nombre si no hay imagen subida
-  const nombre = producto.nombre || '';
-  const nombreLower = nombre.toLowerCase();
-
-  if (nombreLower.includes('nike')) {
-    return 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('adidas')) {
-    return 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('puma')) {
-    return 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('reebok')) {
-    return 'https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('jordan')) {
-    return 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('vans')) {
-    return 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=300&h=250&fit=crop';
-  }
-  if (nombreLower.includes('converse')) {
-    return 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=300&h=250&fit=crop';
+  if (/^https?:\/\//i.test(producto.imagen)) {
+    return producto.imagen;
   }
 
-  // Imagen por defecto si no coincide con ninguna marca
-  return 'https://via.placeholder.com/300x250?text=Producto';
+  const ruta = producto.imagen.startsWith('/')
+    ? producto.imagen
+    : `/${producto.imagen}`;
+
+  return `${BACKEND_URL}${ruta}`;
 };
 
 function ProductoCard({ producto }) {
-  const { showToast } = useToast();
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
-  // Validación defensiva
+  const {
+    usuario,
+    esFavorito,
+    alternarFavorito,
+    procesando,
+    cargando,
+    error
+  } = useFavoritos();
+
   if (!producto) {
     return null;
   }
 
-  const handleAgregarCarrito = () => {
-    agregarAlCarrito(producto);
-    showToast(`${producto.nombre || 'Producto'} agregado al carrito`, 'success');
-  };
+  const disponible = Number(producto.stock) > 0;
+  const guardado = esFavorito(producto.id);
+  const actualizando = procesando.includes(producto.id);
 
   const handleVerProducto = () => {
     navigate(`/producto/${producto.id}`);
   };
 
+  const handleFavorito = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!usuario?.token) {
+      showToast(
+        'Inicia sesión para guardar tus favoritos',
+        'error'
+      );
+
+      navigate('/login');
+      return;
+    }
+
+    await alternarFavorito(producto);
+  };
+
   return (
-    <div className="producto-card">
-      <img 
-        src={obtenerUrlImagen(producto)} 
-        alt={producto.nombre || 'Producto'}
-        className="producto-imagen"
-        onError={(e) => {
-          // Si la imagen falla, cargar placeholder
-          e.target.src = 'https://via.placeholder.com/300x250?text=Producto';
-        }}
-      />
-      <div className="producto-info">
-        <h3 className="producto-nombre">{producto.nombre || 'Sin nombre'}</h3>
-        
-        <p className="producto-precio">
-          ${producto.precio ? producto.precio.toLocaleString() : '0'} COP
-        </p>
-        
-        <p className="producto-stock">Stock: {producto.stock || 0}</p>
-        
-        <div className="producto-buttons">
-          <button className="btn-ver" onClick={handleVerProducto}>Ver producto</button>
-          <button className="btn-carrito" onClick={handleAgregarCarrito}>
-             Agregar
-          </button>
-        </div>
+    <article className="producto-card">
+
+      <div className="producto-imagen-container">
+
+        <img
+          src={obtenerUrlImagen(producto)}
+          alt={producto.nombre || 'Producto'}
+          className="producto-imagen"
+          loading="lazy"
+          onError={(e) => {
+            if (e.currentTarget.src !== IMAGEN_DEFAULT) {
+              e.currentTarget.src = IMAGEN_DEFAULT;
+            }
+          }}
+        />
+
+        <button
+          type="button"
+          className={`btn-favorito ${
+            guardado ? 'favorito-activo' : ''
+          }`}
+          onClick={handleFavorito}
+          disabled={
+            actualizando ||
+            Boolean(usuario?.token && (cargando || error))
+          }
+          aria-label={
+            guardado
+              ? 'Quitar de favoritos'
+              : 'Agregar a favoritos'
+          }
+          aria-pressed={guardado}
+          title={
+            guardado
+              ? 'Quitar de favoritos'
+              : 'Agregar a favoritos'
+          }
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill={guardado ? 'currentColor' : 'none'}
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+
+        {!disponible && (
+          <span className="producto-agotado">
+            Agotado
+          </span>
+        )}
+
       </div>
-    </div>
+
+      <div className="producto-info">
+
+        <h3 className="producto-nombre">
+          {producto.nombre || 'Sin nombre'}
+        </h3>
+
+        <p className="producto-precio">
+          ${Number(producto.precio || 0).toLocaleString('es-CO')} COP
+        </p>
+
+        <p className="producto-stock">
+          {disponible
+            ? `Stock: ${producto.stock}`
+            : 'No disponible'}
+        </p>
+
+        <div className="producto-buttons">
+
+          <button
+            type="button"
+            className="btn-ver"
+            onClick={handleVerProducto}
+          >
+            Ver producto
+          </button>
+
+          <button
+            type="button"
+            className="btn-carrito"
+            onClick={handleVerProducto}
+            disabled={!disponible}
+          >
+            {disponible ? 'Agregar' : 'Agotado'}
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
   );
 }
 

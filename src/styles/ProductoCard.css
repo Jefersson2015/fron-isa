@@ -1,76 +1,307 @@
+/* ========================================
+   TARJETA DE PRODUCTO
+======================================== */
+
 .producto-card {
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.producto-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-
-.producto-imagen {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 250px;
-  object-fit: cover;
+  min-width: 0;
+  height: 100%;
 }
 
-.producto-info {
-  padding: 1.5rem;
+/* ========================================
+   IMAGEN
+======================================== */
+
+.producto-card .producto-imagen-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.producto-card .producto-imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Etiqueta de producto agotado */
+
+.producto-card .producto-agotado {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: #dc3545;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* ========================================
+   INFORMACIÓN DEL PRODUCTO
+======================================== */
+
+.producto-card .producto-info {
+  padding: 1.3rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
-.producto-nombre {
-  font-size: 1.2rem;
+.producto-card .producto-nombre {
+  font-size: 1.15rem;
+  line-height: 1.4;
   margin-bottom: 0.5rem;
   color: #333;
+  overflow-wrap: anywhere;
 }
 
-.producto-precio {
+.producto-card .producto-precio {
   color: #F97316;
   font-weight: bold;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
-.producto-stock {
+.producto-card .producto-stock {
   color: #666;
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
 
-.producto-buttons {
+/* ========================================
+   BOTONES
+======================================== */
+
+.producto-card .producto-buttons {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
+  margin-top: auto;
 }
 
-.btn-ver,
-.btn-carrito {
-  padding: 0.6rem 1rem;
+.producto-card .btn-ver,
+.producto-card .btn-carrito {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.7rem 0.8rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
   font-weight: 500;
   transition: background-color 0.3s;
 }
 
-.btn-ver {
+.producto-card .btn-ver {
   background-color: #1E3A8A;
   color: white;
 }
 
-.btn-ver:hover {
+.producto-card .btn-ver:hover {
   background-color: #152a6b;
 }
 
-.btn-carrito {
+.producto-card .btn-carrito {
   background-color: #28a745;
   color: white;
 }
 
-.btn-carrito:hover {
+.producto-card .btn-carrito:hover {
   background-color: #218838;
+}
+
+.producto-card .btn-carrito:disabled {
+  background-color: #aaa;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   BOTÓN DE FAVORITOS
+======================================== */
+
+.producto-card .btn-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  background-color: white;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.producto-card .btn-favorito svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.producto-card .btn-favorito.favorito-activo {
+  color: #dc2626;
+}
+
+.producto-card .btn-favorito:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.producto-card .btn-favorito:focus-visible {
+  outline: 2px solid #1E3A8A;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   EFECTOS EN COMPUTADORAS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .producto-card .btn-favorito:hover:not(:disabled) {
+    color: #dc2626;
+    transform: scale(1.08);
+  }
+
+}
+
+/* ========================================
+   CELULARES Y TABLETS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .producto-card {
+    border-radius: 9px;
+  }
+
+  .producto-card .producto-info {
+    padding: 0.85rem;
+  }
+
+  .producto-card .producto-nombre {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .producto-card .producto-precio {
+    font-size: 1rem;
+  }
+
+  .producto-card .producto-stock {
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .producto-card .producto-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .producto-card .btn-ver,
+  .producto-card .btn-carrito {
+    width: 100%;
+    flex: none;
+    min-height: 40px;
+    padding: 0.6rem 0.3rem;
+    font-size: 0.85rem;
+  }
+
+}
+
+/* ========================================
+   CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .producto-card .producto-info {
+    padding: 10px 8px;
+  }
+
+  .producto-card .producto-nombre {
+    font-size: 0.9rem;
+  }
+
+  .producto-card .producto-precio {
+    font-size: 0.95rem;
+  }
+
+  .producto-card .producto-agotado {
+    top: 6px;
+    left: 6px;
+    padding: 4px 7px;
+    font-size: 0.65rem;
+  }
+
+  .producto-card .btn-favorito {
+    top: 6px;
+    right: 6px;
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+  }
+
+  .producto-card .btn-favorito svg {
+    width: 19px;
+    height: 19px;
+  }
+
+}
+
+/* Reducir animaciones si el usuario lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .producto-card,
+  .producto-card .btn-favorito {
+    transition: none;
+  }
+
+  .producto-card:hover,
+  .producto-card .btn-favorito:hover {
+    transform: none;
+  }
+
 }

@@ -1,0 +1,167 @@
+.favoritos-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 65vh;
+  background: #f5f7fa;
+  padding: 40px 24px;
+}
+
+.favoritos-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.favoritos-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.favoritos-header h1 {
+  color: #1E3A8A;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.favoritos-header p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.favoritos-contador {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.favoritos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.favoritos-vacio {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.favoritos-icono {
+  display: block;
+  color: #dc2626;
+  font-size: 80px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.favoritos-vacio h2 {
+  color: #1E3A8A;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.favoritos-vacio p {
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.favoritos-page .favoritos-btn {
+  display: inline-block;
+  width: auto;
+  padding: 13px 24px;
+  background: #1E3A8A;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favoritos-page .favoritos-btn:hover {
+  background: #152a6b;
+}
+
+.favoritos-mensaje {
+  text-align: center;
+  padding: 40px 15px;
+  color: #64748b;
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+  .favoritos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+
+  .favoritos-page {
+    padding: 25px 15px;
+  }
+
+  .favoritos-header h1 {
+    font-size: 26px;
+  }
+
+  .favoritos-header p {
+    font-size: 14px;
+  }
+
+  .favoritos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .favoritos-vacio {
+    padding: 30px 18px;
+  }
+
+  .favoritos-vacio h2 {
+    font-size: 20px;
+  }
+
+  .favoritos-vacio p {
+    font-size: 14px;
+  }
+
+  .favoritos-icono {
+    font-size: 65px;
+  }
+
+  .favoritos-page .favoritos-btn {
+    width: 100%;
+    max-width: 260px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .favoritos-page {
+    padding: 22px 10px;
+  }
+
+  .favoritos-grid {
+    gap: 10px;
+  }
+
+  .favoritos-header {
+    margin-bottom: 24px;
+  }
+
+}

@@ -97,12 +97,14 @@ function AdminDashboard() {
             <tbody>
               {productos.map(producto => (
                 <tr key={producto.id}>
-                  <td>{producto.id}</td>
-                  <td>{producto.nombre}</td>
-                  <td>{producto.categoria}</td>
-                  <td>${producto.precio?.toLocaleString() || '0'} COP</td>
-                  <td>{producto.stock}</td>
-                  <td>
+                  <td data-label="ID">{producto.id}</td>
+                  <td data-label="Nombre">{producto.nombre}</td>
+                  <td data-label="Categoría">{producto.categoria}</td>
+                  <td data-label="Precio">
+                 ${producto.precio?.toLocaleString('es-CO') || '0'} COP
+                </td>
+                <td data-label="Stock">{producto.stock}</td>
+                <td data-label="Acciones">
                     <div className="acciones-admin">
                       <button
                         onClick={() => navigate(`/editar-producto/${producto.id}`)}

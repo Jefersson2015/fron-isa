@@ -7,6 +7,13 @@ import '../styles/AdminPedidos.css';
 
 // Estados posibles de un pedido, en el orden en que avanzan
 const ESTADOS = ['pendiente', 'pagado', 'enviado', 'entregado', 'cancelado'];
+const TRANSICIONES = {
+  pendiente: ['pagado', 'cancelado'],
+  pagado: ['enviado', 'cancelado'],
+  enviado: ['entregado'],
+  entregado: [],
+  cancelado: []
+};
 
 const ETIQUETAS = {
   pendiente: 'Pendiente',
@@ -149,51 +156,147 @@ function AdminPedidos() {
               <tbody>
                 {pedidosVisibles.map((pedido) => (
                   <React.Fragment key={pedido.id}>
-                    <tr>
-                      <td>#{pedido.id}</td>
-                      <td>{formatearFecha(pedido.fecha)}</td>
-                      <td>{pedido.usuario?.username || '-'}</td>
-                      <td>${pedido.total?.toLocaleString() || '0'} COP</td>
-                      <td>
-                        <span className={`ap-estado ap-estado-${pedido.estado}`}>
-                          {ETIQUETAS[pedido.estado] || pedido.estado}
-                        </span>
-                      </td>
-                      <td>
-                        <select
-                          className="ap-select"
-                          value={pedido.estado}
-                          disabled={pedido.estado === 'cancelado'}
-                          onChange={(e) => solicitarCambio(pedido, e.target.value)}
-                        >
-                          {ESTADOS.map((estado) => (
-                            <option
-                              key={estado}
-                              value={estado}
-                              disabled={pedido.estado === 'entregado' && estado === 'cancelado'}
-                            >
-                              {ETIQUETAS[estado]}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-                      <td>
-                        <button
-                          className="ap-btn-detalle"
-                          onClick={() => setExpandido(expandido === pedido.id ? null : pedido.id)}
-                        >
-                          {expandido === pedido.id ? 'Ocultar' : 'Ver detalle'}
-                        </button>
-                      </td>
-                    </tr>
+                   <tr className="ap-fila-pedido">
+
+                    <td data-label="Pedido">
+                       #{pedido.id}
+                    </td>
+
+                    <td data-label="Fecha">
+                      {formatearFecha(pedido.fecha)}
+                    </td>
+
+                    <td data-label="Cliente">
+                      {pedido.usuario?.username || '-'}
+                    </td>
+
+                    <td data-label="Total">
+                      ${pedido.total?.toLocaleString('es-CO') || '0'} COP
+                    </td>
+
+                    <td data-label="Estado">
+                      <span className={`ap-estado ap-estado-${pedido.estado}`}>
+                        {ETIQUETAS[pedido.estado] || pedido.estado}
+                      </span>
+                    </td>
+
+                    <td data-label="Cambiar estado">
+                      <select
+                         className="ap-select"
+                         value={pedido.estado}
+                         disabled={
+                            !(TRANSICIONES[pedido.estado] || []).length
+                            }
+                         onChange={(e) =>
+                            solicitarCambio(pedido, e.target.value)
+                            }
+                       >
+        {[
+          pedido.estado,
+          ...(TRANSICIONES[pedido.estado] || [])
+        ].map((estado) => (
+          <option key={estado} value={estado}>
+            {ETIQUETAS[estado] || estado}
+          </option>
+        ))}
+      </select>
+    </td>
+
+    <td className="ap-acciones-detalle">
+      <button
+        className="ap-btn-detalle"
+        onClick={() =>
+          setExpandido(
+            expandido === pedido.id ? null : pedido.id
+          )
+        }
+      >
+        {expandido === pedido.id
+          ? 'Ocultar detalle'
+          : 'Ver detalle'}
+      </button>
+    </td>
+
+  </tr>
 
                     {expandido === pedido.id && (
                       <tr className="ap-fila-detalle">
                         <td colSpan="7">
+
+                  <div className="ap-datos-envio">
+                  <h3>Datos de envío</h3>
+
+                    {pedido.nombreCompleto ? (
+                  <div className="ap-datos-grid">
+
+                  <div>
+                    <span>Nombre completo</span>
+                     <strong>{pedido.nombreCompleto}</strong>
+                  </div>
+
+                  <div>
+                    <span>Documento</span>
+                    <strong>{pedido.documento || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Correo electrónico</span>
+                    <strong>{pedido.correo || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Teléfono</span>
+                    <strong>{pedido.telefono || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Departamento</span>
+                    <strong>{pedido.departamento || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Municipio</span>
+                    <strong>{pedido.municipio || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Dirección</span>
+                    <strong>{pedido.direccion || '-'}</strong>
+                  </div>
+
+                  <div>
+                    <span>Barrio</span>
+                    <strong>{pedido.barrio || '-'}</strong>
+                  </div>
+
+                  <div className="ap-datos-adicional">
+                    <span>Información adicional</span>
+                    <strong>
+                    {pedido.informacionAdicional || 'Sin información adicional'}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>Método de pago</span>
+                    <strong>Transferencia bancaria</strong>
+                  </div>
+
+                </div>
+                  ) : (
+                           <p>Este pedido no tiene datos de envío registrados.</p>
+                                  )}
+                              </div>
+
+                              <h3 className="ap-titulo-productos">
+                                Productos del pedido
+                               </h3>
+
                           <ul className="ap-lista-detalle">
                             {(pedido.detalles || []).map((d) => (
                               <li key={d.id}>
                                 <strong>{d.producto?.nombre || 'Producto'}</strong>
+                                {' — '}
+                                <strong>Talla: {d.talla || 'No registrada'}</strong>
                                 {' — '}
                                 {d.cantidad} × ${d.precioUnitario?.toLocaleString() || '0'}
                                 {' = '}

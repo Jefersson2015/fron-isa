@@ -1,82 +1,81 @@
 /* ==============================
    HOME
 ============================== */
+
 .home {
+  width: 100%;
   min-height: 100vh;
+  min-width: 0;
 }
 
 /* ==============================
-   HERO — imagen de fondo completa
+   BANNER PRINCIPAL
 ============================== */
-.hero {
-  background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
-  color: white;
-  padding: 6rem 2rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;  /* apila h1 y p verticalmente */
-  align-items: center;     /* centra horizontalmente */
-  justify-content: center; /* centra verticalmente */
-}
 
-.hero h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.1rem;
-  opacity: 0.90;
-}
-
-/* Imagen de fondo: llena todo sin distorsionarse */
-.hero-img {
-  position: absolute;
-  inset: 0;
+.home .hero {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* Capa oscura azul encima de la imagen */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
+  min-height: 320px;
   background: linear-gradient(
     135deg,
-    rgba(10, 30, 100, 0.65) 0%,
-    rgba(26, 86, 219, 0.45) 100%
+    #1E3A8A 0%,
+    #3B82F6 100%
   );
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-/* Texto encima de la imagen y la capa */
-.hero-content {
+.home .hero-content {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 800px;
   text-align: center;
-  color: white;
-  padding: 0 2rem;
 }
 
-.hero-content h1 {
-  font-size: 3rem;
+.home .hero-content h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
   margin-bottom: 1rem;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
 }
 
-.hero-content p {
+.home .hero-content p {
   font-size: 1.1rem;
-  opacity: 0.90;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.home .hero-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.6rem;
+  background-color: white;
+  color: #1E3A8A;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 7px;
+  transition: background-color 0.2s;
+}
+
+.home .hero-btn:hover {
+  background-color: #e8efff;
 }
 
 /* ==============================
-   CONTAINER
+   CONTENEDOR
 ============================== */
-.container {
+
+.home .container {
+  width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -85,7 +84,7 @@
    CATEGORÍAS
 ============================== */
 
-.section-label {
+.home .section-label {
   text-align: center;
   font-size: 0.78rem;
   font-weight: 700;
@@ -95,30 +94,26 @@
   margin-bottom: 8px;
 }
 
-.categorias {
+.home .categorias {
   padding: 4rem 0;
   background-color: #fdfdff;
 }
 
-.categorias h2 {
+.home .categorias h2,
+.home .productos-destacados h2 {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 2rem;
   color: #1E3A8A;
 }
 
-/* Grid: 1 fila en desktop */
-.categorias-grid {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: stretch;
+.home .categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* Tarjeta = enlace rectangular */
-.categoria-card {
-  flex: 1;
+.home .categoria-card {
   min-width: 0;
   position: relative;
   height: 220px;
@@ -128,16 +123,11 @@
   cursor: pointer;
   text-decoration: none;
   display: block;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
-.categoria-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.20);
-}
-
-/* Imagen: llena la tarjeta sin deformarse */
-.categoria-card img {
+.home .categoria-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -146,28 +136,17 @@
   transition: transform 0.45s ease;
 }
 
-.categoria-card:hover img {
-  transform: scale(1.08);
-}
-
-/* Capa azul transparente */
-.overlay {
+.home .categoria-card .overlay {
   position: absolute;
   inset: 0;
   background: rgba(26, 87, 219, 0.234);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.4s ease;
+  transition: background-color 0.3s ease;
 }
 
-/* Al hacer hover desaparece la capa → color original */
-.categoria-card:hover .overlay {
-  opacity: 0;
-}
-
-/* Texto centrado con sombra */
-.overlay span {
+.home .categoria-card .overlay span {
   color: white;
   font-size: 1.6rem;
   font-weight: 800;
@@ -178,95 +157,209 @@
     0 0 20px rgba(0, 0, 0, 0.4);
 }
 
+/* Efectos únicamente en dispositivos con mouse */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .home .categoria-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.20);
+  }
+
+  .home .categoria-card:hover img {
+    transform: scale(1.08);
+  }
+
+  .home .categoria-card:hover .overlay {
+    background-color: transparent;
+  }
+}
+
 /* ==============================
    PRODUCTOS DESTACADOS
 ============================== */
-.productos-destacados {
+
+.home .productos-destacados {
   padding: 4rem 0;
 }
 
-.productos-destacados h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  color: #1E3A8A;
-}
-
-.productos-grid {
+.home .productos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
-}
-
-.producto-card {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.producto-card img {
   width: 100%;
-  height: 250px;
-  object-fit: cover;
 }
 
-.producto-info {
-  padding: 1.5rem;
+.home .productos-grid > * {
+  min-width: 0;
+}
+
+.home .home-mensaje {
   text-align: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+  color: #555;
 }
 
-.producto-info h3 {
-  margin-bottom: 0.5rem;
-  color: #333;
-}
-
-.precio {
-  color: #F97316;
-  font-weight: bold;
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-}
-
-.producto-info button {
-  padding: 0.6rem 1.5rem;
+.home .home-reintentar {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
   background-color: #1E3A8A;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-.producto-info button:hover {
+.home .home-ver-catalogo {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.home .home-ver-catalogo a {
+  padding: 0.85rem 1.6rem;
+  background-color: #1E3A8A;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 7px;
+}
+
+.home .home-ver-catalogo a:hover {
   background-color: #152a6b;
 }
 
 /* ==============================
-   RESPONSIVE — Móvil ≤ 768px
+   TABLETS
 ============================== */
+
+@media (max-width: 1024px) {
+
+  .home .container {
+    padding: 0 1.5rem;
+  }
+
+  .home .categorias-grid {
+    gap: 15px;
+  }
+
+  .home .categoria-card {
+    height: 200px;
+  }
+
+  .home .productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* ==============================
+   CELULARES
+============================== */
+
 @media (max-width: 768px) {
-  .hero {
-    height: 260px;
+
+  .home .container {
+    padding: 0 1rem;
   }
-  .hero-content h1 {
+
+  .home .hero {
+    min-height: 250px;
+    padding: 2.5rem 1rem;
+  }
+
+  .home .hero-content h1 {
     font-size: 2rem;
+    margin-bottom: 0.7rem;
   }
-  .hero-content p {
+
+  .home .hero-content p {
+    font-size: 1rem;
+  }
+
+  .home .hero-btn {
+    margin-top: 1.2rem;
+    padding: 0.75rem 1.2rem;
     font-size: 0.95rem;
   }
 
-  /* Cada tarjeta ocupa su propia línea */
-  .categorias-grid {
-    flex-wrap: wrap;
-    gap: 16px;
+  .home .categorias,
+  .home .productos-destacados {
+    padding: 2rem 0;
   }
-  .categoria-card {
-    flex: none;
+
+  .home .categorias h2,
+  .home .productos-destacados h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .home .categorias-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home .categoria-card {
+    height: 170px;
+    border-radius: 10px;
+  }
+
+  .home .categoria-card .overlay span {
+    font-size: 1.4rem;
+  }
+
+  .home .productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home .home-ver-catalogo a {
     width: 100%;
-    height: 180px;
+    max-width: 320px;
   }
-  .overlay span {
-    font-size: 1.3rem;
+}
+
+/* ==============================
+   CELULARES PEQUEÑOS
+============================== */
+
+@media (max-width: 480px) {
+
+  .home .hero {
+    min-height: 230px;
+    padding: 2rem 1rem;
+  }
+
+  .home .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .home .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .home .container {
+    padding: 0 12px;
+  }
+
+  .home .categoria-card {
+    height: 150px;
+  }
+
+  .home .productos-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .home .productos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home .hero-content h1 {
+    font-size: 1.6rem;
   }
 }

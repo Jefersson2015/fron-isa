@@ -140,3 +140,282 @@
   padding-left: 1.2rem;
   line-height: 1.8;
 }
+
+
+/* Datos de envio del pedido */
+
+.ap-datos-envio {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 15px 0 25px;
+}
+
+.ap-datos-envio h3,
+.ap-titulo-productos {
+  color: #1E3A8A;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.ap-datos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ap-datos-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ap-datos-grid span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.ap-datos-grid strong {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ap-datos-adicional {
+  grid-column: 1 / -1;
+}
+
+.ap-titulo-productos {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .ap-datos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-datos-envio {
+    padding: 15px;
+  }
+
+  /* ========================================
+   RESPONSIVE DEL PANEL DE PEDIDOS
+======================================== */
+
+.ap-page,
+.ap-contenido,
+.ap-tabla-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.ap-datos-grid > div {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+
+  .ap-page {
+    padding: 20px 14px;
+  }
+
+  .ap-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .ap-header h1 {
+    font-size: 24px;
+  }
+
+  .ap-page .ap-btn-volver {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Filtros */
+
+  .ap-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .ap-page .ap-filtro {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  /* Convertir tabla en tarjetas */
+
+  .ap-tabla-wrap {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .ap-tabla,
+  .ap-tabla tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .ap-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ap-tabla .ap-fila-pedido {
+    display: block;
+    width: 100%;
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  }
+
+  .ap-fila-pedido td {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid #eee;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+
+  .ap-fila-pedido td::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .ap-fila-pedido .ap-estado {
+    justify-self: end;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .ap-page .ap-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  .ap-fila-pedido .ap-acciones-detalle {
+    display: block;
+    padding-bottom: 0;
+    border: none;
+  }
+
+  .ap-acciones-detalle::before {
+    display: none;
+  }
+
+  .ap-page .ap-btn-detalle {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    font-weight: 600;
+  }
+
+  /* Detalles del pedido */
+
+  .ap-tabla .ap-fila-detalle {
+    display: block;
+    width: 100%;
+    margin: -5px 0 20px;
+  }
+
+  .ap-tabla .ap-fila-detalle td {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ap-datos-envio {
+    padding: 0;
+    margin: 0 0 20px;
+    border: none;
+  }
+
+  .ap-datos-envio h3,
+  .ap-titulo-productos {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  .ap-datos-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ap-datos-grid > div {
+    padding: 12px;
+  }
+
+  .ap-datos-grid strong {
+    font-size: 13px;
+  }
+
+  .ap-lista-detalle {
+    list-style: none;
+    padding: 0;
+  }
+
+  .ap-lista-detalle li {
+    background: #f5f7fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ap-page {
+    padding: 16px 10px;
+  }
+
+  .ap-tabla .ap-fila-pedido {
+    padding: 12px;
+  }
+
+  .ap-fila-pedido td {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+}
+
+}

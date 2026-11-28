@@ -1,0 +1,620 @@
+/* ========================================
+   PAGINA DE CHECKOUT
+======================================== */
+
+.checkout-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   PASOS DEL PROCESO DE COMPRA
+======================================== */
+
+.checkout-pasos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  color: #777;
+  font-weight: 600;
+}
+
+.checkout-pasos span {
+  padding-bottom: 10px;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+}
+
+.checkout-pasos .checkout-paso-activo {
+  color: #1E3A8A;
+  border-bottom-color: #F97316;
+}
+
+/* ========================================
+   DISTRIBUCION PRINCIPAL
+======================================== */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  align-items: start;
+}
+
+.checkout-card {
+  min-width: 0;
+  width: 100%;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  box-sizing: border-box;
+}
+
+.checkout-card h1 {
+  color: #1E3A8A;
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.checkout-card h2 {
+  color: #1E3A8A;
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 0 0 20px;
+}
+
+.checkout-descripcion {
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   FORMULARIO DE ENVIO
+======================================== */
+
+.checkout-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.checkout-campo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.checkout-campo label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.checkout-campo input,
+.checkout-campo textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #333;
+  box-sizing: border-box;
+  background: #ffffff;
+  outline: none;
+}
+
+.checkout-campo input:focus,
+.checkout-campo textarea:focus {
+  border-color: #1E3A8A;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.checkout-campo textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.checkout-page .checkout-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 15px;
+  background: #1E3A8A;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.checkout-page .checkout-btn:hover {
+  background: #172e70;
+}
+
+.checkout-page .checkout-btn-secundario {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  margin-top: 12px;
+  color: #1E3A8A;
+  background: #ffffff;
+  border: 1px solid #1E3A8A;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-page .checkout-btn-secundario:hover {
+  background: #eff6ff;
+}
+
+.checkout-page .checkout-btn:disabled,
+.checkout-page .checkout-btn-secundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RESUMEN DEL PEDIDO
+======================================== */
+
+.checkout-resumen {
+  position: sticky;
+  top: 100px;
+}
+
+.checkout-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.checkout-fila span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.checkout-fila small {
+  display: block;
+  color: #777;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.checkout-fila strong {
+  flex-shrink: 0;
+  max-width: 45%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #1E3A8A;
+  font-size: 19px;
+  font-weight: bold;
+  padding-top: 25px;
+}
+
+.checkout-total strong {
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TRANSFERENCIA BANCARIA
+======================================== */
+
+.checkout-banco {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.checkout-banco h2 {
+  margin-bottom: 18px;
+}
+
+.checkout-banco p {
+  color: #666;
+  font-size: 14px;
+  margin: 18px 0 5px;
+}
+
+.checkout-banco strong {
+  display: block;
+  color: #1E3A8A;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.checkout-aviso {
+  padding: 16px;
+  background: #fff7ed;
+  border-left: 4px solid #F97316;
+  border-radius: 6px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.checkout-aviso p {
+  margin: 6px 0 0;
+}
+
+/* ========================================
+   INSTRUCCIONES DE PAGO
+======================================== */
+
+.checkout-instrucciones {
+  background: #f5f7fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.checkout-instrucciones h3 {
+  color: #1E3A8A;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.checkout-instrucciones ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.checkout-instrucciones li {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.checkout-instrucciones li:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   DIRECCION DE ENTREGA
+======================================== */
+
+.checkout-destino {
+  background: #f5f7fa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.checkout-destino h3 {
+  color: #1E3A8A;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.checkout-destino p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.checkout-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* ========================================
+   MODAL DE CONFIRMACION
+======================================== */
+
+.checkout-page .pedido-exitoso-modal .pedido-estado-verificacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  margin: 18px 0;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.checkout-page .pedido-estado-verificacion span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.checkout-page .pedido-estado-verificacion strong {
+  display: block;
+  color: #b45309;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ========================================
+   BOTON DE WHATSAPP
+======================================== */
+
+.checkout-page .pedido-exitoso-modal .pedido-btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 16px;
+  margin: 0;
+  background-color: #25D366;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-page .pedido-exitoso-modal .pedido-btn-whatsapp:hover {
+  background-color: #128C7E;
+}
+
+.checkout-page .pedido-btn-whatsapp svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.checkout-page .pedido-btn-whatsapp span {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.checkout-page .pedido-exitoso-modal .pedido-aviso-comprobante {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 16px 0 22px;
+  text-align: center;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .checkout-page {
+    padding: 30px 18px;
+  }
+
+  .checkout-layout {
+    gap: 18px;
+  }
+
+  .checkout-card {
+    padding: 22px;
+  }
+
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+  .checkout-page {
+    padding: 20px 12px 30px;
+  }
+
+  .checkout-pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .checkout-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .checkout-card h1 {
+    font-size: 23px;
+  }
+
+  .checkout-card h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+  }
+
+  .checkout-descripcion {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .checkout-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .checkout-campo {
+    margin-bottom: 15px;
+    gap: 6px;
+  }
+
+  .checkout-campo input,
+  .checkout-campo textarea {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .checkout-resumen {
+    position: static;
+  }
+
+  .checkout-fila {
+    padding: 13px 0;
+    font-size: 13px;
+  }
+
+  .checkout-total {
+    font-size: 17px;
+    padding-top: 18px;
+  }
+
+  .checkout-banco,
+  .checkout-instrucciones {
+    padding: 16px;
+  }
+
+  .checkout-banco strong {
+    font-size: 15px;
+  }
+
+  .checkout-aviso {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .checkout-page .checkout-btn {
+    font-size: 14px;
+    padding: 14px 10px;
+  }
+
+  .checkout-page .pedido-exitoso-modal .pedido-btn-whatsapp {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+
+  .checkout-page .pedido-btn-whatsapp span {
+    font-size: 13px;
+  }
+
+  .checkout-page .pedido-estado-verificacion strong {
+    font-size: 14px;
+  }
+
+}
+
+/* ========================================
+   CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 480px) {
+
+  .checkout-page {
+    padding: 16px 10px 25px;
+  }
+
+  .checkout-card {
+    padding: 15px;
+  }
+
+  .checkout-card h1 {
+    font-size: 21px;
+  }
+
+  .checkout-card h2 {
+    font-size: 18px;
+  }
+
+  .checkout-pasos {
+    font-size: 12px;
+  }
+
+  .checkout-banco,
+  .checkout-instrucciones,
+  .checkout-destino {
+    padding: 13px;
+  }
+
+  .checkout-page .pedido-exitoso-modal .pedido-estado-verificacion {
+    padding: 12px;
+    margin: 12px 0;
+  }
+
+  .checkout-page .pedido-exitoso-modal .pedido-aviso-comprobante {
+    font-size: 12px;
+    margin: 12px 0 16px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .checkout-page .checkout-btn,
+  .checkout-page .pedido-btn-whatsapp {
+    transition: none;
+  }
+
+}
